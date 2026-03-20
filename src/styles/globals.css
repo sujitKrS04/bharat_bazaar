@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #f97316;
+}
+
+.dark body {
+  background: #0f0f0f;
+  color: #e5e5e5;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    @apply bg-surface-light dark:bg-surface-dark text-zinc-800 dark:text-zinc-200;
+  }
+  #root {
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand-500 text-white px-6 py-2.5 rounded-xl font-semibold hover:bg-brand-600 active:scale-95 transition-all cursor-pointer;
+  }
+  .btn-secondary {
+    @apply border border-brand-500 text-brand-500 px-6 py-2.5 rounded-xl font-semibold hover:bg-brand-50 dark:hover:bg-brand-900/20 transition-all cursor-pointer;
+  }
+  .card {
+    @apply bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-100 dark:border-zinc-800 shadow-sm;
+  }
+  .input {
+    @apply w-full px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 focus:ring-2 focus:ring-brand-500 outline-none transition text-zinc-800 dark:text-zinc-200;
+  }
+}
